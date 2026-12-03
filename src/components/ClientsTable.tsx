@@ -48,6 +48,7 @@ interface ClientsTableProps {
   onChangePage: (page: number) => void;
   onNewClient: () => void;
   onResetFilters: () => void;
+  hasActiveFilters?: boolean;
 }
 
 const formatCurrency = (val: number, decimals = 0) =>
@@ -88,6 +89,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
   onChangePage,
   onNewClient,
   onResetFilters,
+  hasActiveFilters = false,
 }) => {
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
   const [addingCol, setAddingCol] = useState(false);
@@ -149,19 +151,25 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
           <Store className="w-5 h-5" strokeWidth={1.75} />
         </div>
         <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-          Nenhuma loja ou negócio encontrado
+          {hasActiveFilters
+            ? 'Nenhuma loja ou negócio encontrado'
+            : 'Nenhum cliente cadastrado ainda'}
         </h3>
         <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm mx-auto">
-          Ajuste os filtros de busca ou cadastre um novo cliente na carteira da agência.
+          {hasActiveFilters
+            ? 'Ajuste os filtros de busca ou cadastre um novo cliente na carteira da agência.'
+            : 'Cadastre a primeira loja ou negócio da sua agência para acompanhar mensalidades, entregas e LTV.'}
         </p>
         <div className="mt-4 flex items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800"
-          >
-            Limpar filtros
-          </button>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+            >
+              Limpar filtros
+            </button>
+          )}
           <button
             type="button"
             onClick={onNewClient}
@@ -203,7 +211,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
                         {client.name}
                       </div>
                       <div className="text-[11.5px] text-neutral-500 dark:text-neutral-400 truncate">
-                        {client.contactName} · {client.city}
+                        {client.city ? `${client.contactName} · ${client.city}` : client.contactName}
                       </div>
                     </div>
                   </div>

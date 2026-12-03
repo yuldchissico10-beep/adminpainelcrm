@@ -51,12 +51,12 @@ export const ClientModal: React.FC<ClientModalProps> = ({
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [servicePackage, setServicePackage] = useState<ServiceSegment>('Full Service');
-  const [monthlyFee, setMonthlyFee] = useState('2500');
-  const [totalLtv, setTotalLtv] = useState('15000');
-  const [activeDeliverables, setActiveDeliverables] = useState('8');
-  const [pendingTasks, setPendingTasks] = useState('0');
+  const [monthlyFee, setMonthlyFee] = useState('');
+  const [totalLtv, setTotalLtv] = useState('');
+  const [activeDeliverables, setActiveDeliverables] = useState('');
+  const [pendingTasks, setPendingTasks] = useState('');
   const [status, setStatus] = useState<ClientStatus>('Ativo');
-  const [rating, setRating] = useState('5.0');
+  const [rating, setRating] = useState('');
   const [notes, setNotes] = useState('');
 
   useEffect(() => {
@@ -83,12 +83,12 @@ export const ClientModal: React.FC<ClientModalProps> = ({
       setPhone('');
       setCity('');
       setServicePackage('Full Service');
-      setMonthlyFee('2500');
-      setTotalLtv('15000');
-      setActiveDeliverables('8');
-      setPendingTasks('0');
+      setMonthlyFee('');
+      setTotalLtv('');
+      setActiveDeliverables('');
+      setPendingTasks('');
       setStatus('Ativo');
-      setRating('5.0');
+      setRating('');
       setNotes('');
     }
   }, [client, open]);
@@ -97,23 +97,25 @@ export const ClientModal: React.FC<ClientModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || !contactName.trim()) return;
+
+    const parsedRating = rating.trim() ? Number(rating) : 5;
 
     onSave(
       {
         name: name.trim(),
         category,
-        contactName: contactName.trim() || 'Responsável',
-        email: email.trim() || 'contato@loja.com.br',
-        phone: phone.trim() || '(11) 99999-0000',
-        city: city.trim() || 'São Paulo, SP',
+        contactName: contactName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        city: city.trim(),
         servicePackage,
         monthlyFee: Math.max(0, Number(monthlyFee) || 0),
         totalLtv: Math.max(0, Number(totalLtv) || 0),
         activeDeliverables: Math.max(0, parseInt(activeDeliverables, 10) || 0),
         pendingTasks: Math.max(0, parseInt(pendingTasks, 10) || 0),
         status,
-        rating: Math.min(5, Math.max(1, Number(rating) || 5)),
+        rating: Math.min(5, Math.max(1, Number.isNaN(parsedRating) ? 5 : parsedRating)),
         startDate: client?.startDate || new Date().toISOString().slice(0, 10),
         notes: notes.trim(),
         customFields: client?.customFields,
@@ -195,9 +197,10 @@ export const ClientModal: React.FC<ClientModalProps> = ({
             </div>
 
             <div>
-              <label className={labelClass}>Responsável</label>
+              <label className={labelClass}>Responsável *</label>
               <input
                 type="text"
+                required
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="Nome do proprietário/gerente"
@@ -211,7 +214,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="São Paulo, SP"
+                placeholder="Ex: São Paulo, SP"
                 className={inputClass}
               />
             </div>
@@ -222,7 +225,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="contato@loja.com.br"
+                placeholder="nome@empresa.com.br"
                 className={inputClass}
               />
             </div>
@@ -233,7 +236,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="(11) 99999-0000"
+                placeholder="(00) 00000-0000"
                 className={inputClass}
               />
             </div>
@@ -246,6 +249,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 step={50}
                 value={monthlyFee}
                 onChange={(e) => setMonthlyFee(e.target.value)}
+                placeholder="0"
                 className={`${inputClass} tabular-nums`}
               />
             </div>
@@ -258,6 +262,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 step={100}
                 value={totalLtv}
                 onChange={(e) => setTotalLtv(e.target.value)}
+                placeholder="0"
                 className={`${inputClass} tabular-nums`}
               />
             </div>
@@ -269,6 +274,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 min={0}
                 value={pendingTasks}
                 onChange={(e) => setPendingTasks(e.target.value)}
+                placeholder="0"
                 className={`${inputClass} tabular-nums`}
               />
             </div>
@@ -295,6 +301,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 min={0}
                 value={activeDeliverables}
                 onChange={(e) => setActiveDeliverables(e.target.value)}
+                placeholder="0"
                 className={`${inputClass} tabular-nums`}
               />
             </div>
@@ -308,6 +315,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                 step={0.1}
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
+                placeholder="5.0"
                 className={`${inputClass} tabular-nums`}
               />
             </div>

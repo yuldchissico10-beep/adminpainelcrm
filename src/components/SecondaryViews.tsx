@@ -550,37 +550,54 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               </button>
             </div>
             <div className="divide-y divide-neutral-100 dark:divide-neutral-800 flex-1">
-              {rankedClients.map((c, idx) => (
-                <div
-                  key={c.id}
-                  onClick={() => onOpenClient(c)}
-                  className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 cursor-pointer transition-colors"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-5 text-xs font-mono text-neutral-400 dark:text-neutral-500 tabular-nums shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100 truncate">
-                        {c.name}
-                      </div>
-                      <div className="text-[11.5px] text-neutral-500 dark:text-neutral-400 truncate">
-                        {c.servicePackage} · {c.city} · {c.activeDeliverables} entregas
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
-                      {dashboardRankBy === 'deliverables'
-                        ? `${c.activeDeliverables} entregas`
-                        : `${formatBRL(c.monthlyFee)}/mês`}
-                    </div>
-                    <div className="text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
-                      LTV {formatBRL(c.totalLtv)}
-                    </div>
-                  </div>
+              {rankedClients.length === 0 ? (
+                <div className="px-5 py-12 text-center space-y-2.5">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Nenhuma conta cadastrada ainda para compor o ranking.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onNewClient}
+                    className="h-8 px-3 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+                  >
+                    + Adicionar Cliente
+                  </button>
                 </div>
-              ))}
+              ) : (
+                rankedClients.map((c, idx) => (
+                  <div
+                    key={c.id}
+                    onClick={() => onOpenClient(c)}
+                    className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-5 text-xs font-mono text-neutral-400 dark:text-neutral-500 tabular-nums shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100 truncate">
+                          {c.name}
+                        </div>
+                        <div className="text-[11.5px] text-neutral-500 dark:text-neutral-400 truncate">
+                          {[c.servicePackage, c.city, `${c.activeDeliverables} entregas`]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                        {dashboardRankBy === 'deliverables'
+                          ? `${c.activeDeliverables} entregas`
+                          : `${formatBRL(c.monthlyFee)}/mês`}
+                      </div>
+                      <div className="text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
+                        LTV {formatBRL(c.totalLtv)}
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
@@ -594,24 +611,30 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               </span>
             </div>
             <div className="divide-y divide-neutral-100 dark:divide-neutral-800 flex-1">
-              {serviceBreakdown.map((item) => (
-                <div key={item.service} className="px-5 py-3 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                      {item.service}
-                    </span>
-                    <span className="text-neutral-500 dark:text-neutral-400 tabular-nums">
-                      {item.count} loja(s) · {formatBRL(item.mrr)}/mês ({item.share}%)
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#F2542D]"
-                      style={{ width: `${item.share}%` }}
-                    />
-                  </div>
+              {serviceBreakdown.length === 0 ? (
+                <div className="px-5 py-12 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                  Nenhuma receita por serviço registrada ainda.
                 </div>
-              ))}
+              ) : (
+                serviceBreakdown.map((item) => (
+                  <div key={item.service} className="px-5 py-3 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                        {item.service}
+                      </span>
+                      <span className="text-neutral-500 dark:text-neutral-400 tabular-nums">
+                        {item.count} loja(s) · {formatBRL(item.mrr)}/mês ({item.share}%)
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#F2542D]"
+                        style={{ width: `${item.share}%` }}
+                      />
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -636,42 +659,66 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {clients.map((client) => (
-            <div
-              key={client.id}
-              onClick={() => onOpenClient(client)}
-              className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-4 hover:border-neutral-300 dark:hover:border-neutral-700 cursor-pointer transition-colors"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="text-[13.5px] font-semibold text-neutral-900 dark:text-neutral-100">
-                    {client.contactName}
-                  </h3>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">{client.name}</p>
-                </div>
-                <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
-                  {client.category}
-                </span>
-              </div>
-
-              <div className="mt-3.5 pt-3 border-t border-neutral-100 dark:border-neutral-800 space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400">
-                <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500" />
-                  <span className="truncate">{client.email}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500" />
-                  <span className="tabular-nums">{client.phone}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500" />
-                  <span>{client.city}</span>
-                </div>
-              </div>
+        {clients.length === 0 ? (
+          <div className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] py-16 px-6 text-center space-y-2.5">
+            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              Nenhum contato cadastrado ainda
+            </h3>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto">
+              Os responsáveis, e-mails e telefones das lojas cadastradas aparecerão aqui automaticamente.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={onNewClient}
+                className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+              >
+                + Adicionar Cliente
+              </button>
             </div>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {clients.map((client) => (
+              <div
+                key={client.id}
+                onClick={() => onOpenClient(client)}
+                className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-4 hover:border-neutral-300 dark:hover:border-neutral-700 cursor-pointer transition-colors"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[13.5px] font-semibold text-neutral-900 dark:text-neutral-100">
+                      {client.contactName}
+                    </h3>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">{client.name}</p>
+                  </div>
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                    {client.category}
+                  </span>
+                </div>
+
+                <div className="mt-3.5 pt-3 border-t border-neutral-100 dark:border-neutral-800 space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400">
+                  <div className="flex items-center gap-2">
+                    <Mail className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
+                    <span className="truncate">
+                      {client.email || 'E-mail não informado'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
+                    <span className="tabular-nums">
+                      {client.phone || 'Telefone não informado'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
+                    <span>{client.city || 'Cidade não informada'}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -686,7 +733,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
       'Branding',
     ];
 
-    const totalMrr = clients.reduce((sum, c) => sum + c.monthlyFee, 0) || 1;
+    const totalMrr = clients.reduce((sum, c) => sum + c.monthlyFee, 0);
     const byService = services
       .map((srv) => {
         const group = clients.filter((c) => c.servicePackage === srv);
@@ -697,7 +744,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
           count: group.length,
           mrr,
           ltv,
-          share: Math.round((mrr / totalMrr) * 100),
+          share: totalMrr > 0 ? Math.round((mrr / totalMrr) * 100) : 0,
         };
       })
       .sort((a, b) => b.mrr - a.mrr);
@@ -715,39 +762,54 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               {clients.length} contas analisadas
             </span>
           </div>
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-            {byService.map((row) => (
-              <div
-                key={row.service}
-                className="px-5 py-3.5 flex items-center justify-between gap-4"
+          {clients.length === 0 ? (
+            <div className="px-5 py-14 text-center space-y-2.5">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                Cadastre clientes para acompanhar a distribuição de receita por frente de serviço.
+              </p>
+              <button
+                type="button"
+                onClick={onNewClient}
+                className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-                      {row.service}
-                    </span>
-                    <span className="text-neutral-500 dark:text-neutral-400 tabular-nums">
-                      {row.count} lojas · {row.share}% do MRR
-                    </span>
+                + Adicionar Cliente
+              </button>
+            </div>
+          ) : (
+            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+              {byService.map((row) => (
+                <div
+                  key={row.service}
+                  className="px-5 py-3.5 flex items-center justify-between gap-4"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between text-xs mb-1.5">
+                      <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                        {row.service}
+                      </span>
+                      <span className="text-neutral-500 dark:text-neutral-400 tabular-nums">
+                        {row.count} lojas · {row.share}% do MRR
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#F2542D]"
+                        style={{ width: `${row.share}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#F2542D]"
-                      style={{ width: `${row.share}%` }}
-                    />
+                  <div className="text-right shrink-0 w-32">
+                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                      {formatBRL(row.mrr)}/mês
+                    </div>
+                    <div className="text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
+                      LTV {formatBRL(row.ltv)}
+                    </div>
                   </div>
                 </div>
-                <div className="text-right shrink-0 w-32">
-                  <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
-                    {formatBRL(row.mrr)}/mês
-                  </div>
-                  <div className="text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
-                    LTV {formatBRL(row.ltv)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );
@@ -898,129 +960,146 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
         )}
 
         <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-          {servicePlans.map((item) =>
-            editingPlanId === item.id ? (
-              <form
-                key={item.id}
-                onSubmit={handleSaveEditPlan}
-                className="px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
-              >
-                <div className="sm:col-span-3">
-                  <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
-                    Nome do Serviço *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    autoFocus
-                    value={editPlanName}
-                    onChange={(e) => setEditPlanName(e.target.value)}
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
-                    Valor Mensal (R$) *
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    min={0}
-                    step={50}
-                    value={editPlanPrice}
-                    onChange={(e) => setEditPlanPrice(e.target.value)}
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 tabular-nums focus:outline-none focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
-                    Lojas Vinculadas
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={editPlanStores}
-                    onChange={(e) => setEditPlanStores(e.target.value)}
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 tabular-nums focus:outline-none focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="sm:col-span-3">
-                  <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
-                    Descrição
-                  </label>
-                  <input
-                    type="text"
-                    value={editPlanDesc}
-                    onChange={(e) => setEditPlanDesc(e.target.value)}
-                    placeholder="Escopo breve..."
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400"
-                  />
-                </div>
-
-                <div className="sm:col-span-2 flex items-center gap-2">
-                  <button
-                    type="submit"
-                    className="h-8 px-3 rounded-lg bg-[#F2542D] text-white text-xs font-medium hover:bg-[#e04822] transition-colors flex-1"
-                  >
-                    Salvar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditingPlanId(null)}
-                    className="h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <div
-                key={item.id}
-                onClick={() => startEditingPlan(item)}
-                className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-neutral-50/70 dark:hover:bg-neutral-800/30 cursor-pointer transition-colors"
-              >
-                <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-                    {item.name}
-                  </div>
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 tabular-nums">
-                    {item.linkedStores} lojas vinculadas · {formatBRL(item.monthlyPrice)}/mês
-                    {item.description ? ` · ${item.description}` : ''}
-                  </div>
-                </div>
-                <div
-                  className="flex items-center gap-1.5 shrink-0"
-                  onClick={(e) => e.stopPropagation()}
+          {servicePlans.length === 0 ? (
+            <div className="px-5 py-14 text-center space-y-2.5">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                Nenhum plano ou serviço cadastrado ainda.
+              </p>
+              {!addingPlan && (
+                <button
+                  type="button"
+                  onClick={() => setAddingPlan(true)}
+                  className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
                 >
-                  <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 text-[11px] font-medium tabular-nums mr-1">
-                    {item.linkedStores} lojas
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => startEditingPlan(item)}
-                    title="Editar serviço"
-                    aria-label={`Editar ${item.name}`}
-                    className="w-7 h-7 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  + Adicionar Serviço
+                </button>
+              )}
+            </div>
+          ) : (
+            servicePlans.map((item) =>
+              editingPlanId === item.id ? (
+                <form
+                  key={item.id}
+                  onSubmit={handleSaveEditPlan}
+                  className="px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+                >
+                  <div className="sm:col-span-3">
+                    <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
+                      Nome do Serviço *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      autoFocus
+                      value={editPlanName}
+                      onChange={(e) => setEditPlanName(e.target.value)}
+                      className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
+                      Valor Mensal (R$) *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min={0}
+                      step={50}
+                      value={editPlanPrice}
+                      onChange={(e) => setEditPlanPrice(e.target.value)}
+                      className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 tabular-nums focus:outline-none focus:border-neutral-400"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
+                      Lojas Vinculadas
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editPlanStores}
+                      onChange={(e) => setEditPlanStores(e.target.value)}
+                      className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 tabular-nums focus:outline-none focus:border-neutral-400"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-3">
+                    <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
+                      Descrição
+                    </label>
+                    <input
+                      type="text"
+                      value={editPlanDesc}
+                      onChange={(e) => setEditPlanDesc(e.target.value)}
+                      placeholder="Escopo breve..."
+                      className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#17171A] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 flex items-center gap-2">
+                    <button
+                      type="submit"
+                      className="h-8 px-3 rounded-lg bg-[#F2542D] text-white text-xs font-medium hover:bg-[#e04822] transition-colors flex-1"
+                    >
+                      Salvar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingPlanId(null)}
+                      className="h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div
+                  key={item.id}
+                  onClick={() => startEditingPlan(item)}
+                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-neutral-50/70 dark:hover:bg-neutral-800/30 cursor-pointer transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+                      {item.name}
+                    </div>
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 tabular-nums">
+                      {item.linkedStores} lojas vinculadas · {formatBRL(item.monthlyPrice)}/mês
+                      {item.description ? ` · ${item.description}` : ''}
+                    </div>
+                  </div>
+                  <div
+                    className="flex items-center gap-1.5 shrink-0"
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    <Pencil className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (editingPlanId === item.id) setEditingPlanId(null);
-                      onDeleteServicePlan(item.id);
-                    }}
-                    title="Remover serviço"
-                    aria-label={`Remover ${item.name}`}
-                    className="w-7 h-7 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                    <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 text-[11px] font-medium tabular-nums mr-1">
+                      {item.linkedStores} lojas
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => startEditingPlan(item)}
+                      title="Editar serviço"
+                      aria-label={`Editar ${item.name}`}
+                      className="w-7 h-7 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (editingPlanId === item.id) setEditingPlanId(null);
+                        onDeleteServicePlan(item.id);
+                      }}
+                      title="Remover serviço"
+                      aria-label={`Remover ${item.name}`}
+                      className="w-7 h-7 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )
             )
           )}
         </div>

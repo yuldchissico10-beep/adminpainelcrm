@@ -4,6 +4,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   onSnapshot,
   query,
   serverTimestamp,
@@ -12,11 +13,6 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
-import {
-  INITIAL_CLIENTS,
-  INITIAL_SERVICE_PLANS,
-  INITIAL_TEAM_MEMBERS,
-} from '../data/mockClients';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import {
   BusinessCategory,
@@ -28,6 +24,34 @@ import {
   TeamMember,
   TeamRole,
 } from '../types/crm';
+
+const LEGACY_MOCK_CLIENT_IDS = new Set([
+  'cli-01',
+  'cli-02',
+  'cli-03',
+  'cli-04',
+  'cli-05',
+  'cli-06',
+  'cli-07',
+  'cli-08',
+  'cli-09',
+  'cli-10',
+  'cli-11',
+  'cli-12',
+  'cli-13',
+  'cli-14',
+]);
+
+const LEGACY_MOCK_PLAN_IDS = new Set(['pln-01', 'pln-02', 'pln-03', 'pln-04']);
+
+const LEGACY_MOCK_TEAM_IDS = new Set([
+  'usr-01',
+  'usr-02',
+  'usr-03',
+  'usr-04',
+  'usr-05',
+  'usr-06',
+]);
 
 const VALID_CATEGORIES: BusinessCategory[] = [
   'Moda & Varejo',
@@ -106,9 +130,9 @@ const buildClientWritePayload = (data: Omit<ClientBusiness, 'id'>) => {
   const status = VALID_STATUSES.includes(data.status) ? data.status : 'Ativo';
 
   return {
-    name: clampStr(data.name, 120, 'Nova Loja') || 'Nova Loja',
+    name: clampStr(data.name, 120),
     category,
-    contactName: clampStr(data.contactName, 120, 'Responsável') || 'Responsável',
+    contactName: clampStr(data.contactName, 120),
     email: clampStr(data.email, 200),
     phone: clampStr(data.phone, 40),
     monthlyFee: clampNum(data.monthlyFee, 0, 10000000),
@@ -126,11 +150,89 @@ const buildClientWritePayload = (data: Omit<ClientBusiness, 'id'>) => {
 };
 
 const buildPlanWritePayload = (data: Omit<ServicePlan, 'id'>) => ({
-  name: clampStr(data.name, 120, 'Serviço') || 'Serviço',
+  name: clampStr(data.name, 120),
   monthlyPrice: clampNum(data.monthlyPrice, 0, 10000000),
   linkedStores: clampInt(data.linkedStores, 0, 100000),
   description: clampStr(data.description, 500),
 });
+
+async function purgeLegacyMocksIfPresent(
+  user: User,
+  displayName: string,
+  email: string,
+  defaultRole: TeamRole
+): Promise<void> {
+  const purgeFlagKey = `menova_purged_mocks_v1_${user.uid}`;
+  try {
+    if (localStorage.getItem(purgeFlagKey) === '1') {
+      return;
+    }
+  } catch {
+    // ignore storage access issues
+  }
+
+  const [clientsSnap, plansSnap, teamSnap] = await Promise.all([
+    getDocs(query(collection(db, 'users', user.uid, 'clients'), where('ownerId', '==', user.uid))),
+    getDocs(
+      query(collection(db, 'users', user.uid, 'servicePlans'), where('ownerId', '==', user.uid))
+    ),
+    getDocs(
+      query(collection(db, 'users', user.uid, 'teamMembers'), where('ownerId', '==', user.uid))
+    ),
+  ]);
+
+  const batch = writeBatch(db);
+  let hasWrites = false;
+
+  clientsSnap.forEach((d) => {
+    if (LEGACY_MOCK_CLIENT_IDS.has(d.id)) {
+      batch.delete(d.ref);
+      hasWrites = true;
+    }
+  });
+
+  plansSnap.forEach((d) => {
+    if (LEGACY_MOCK_PLAN_IDS.has(d.id)) {
+      batch.delete(d.ref);
+      hasWrites = true;
+    }
+  });
+
+  let remainingTeamCount = 0;
+  teamSnap.forEach((d) => {
+    if (LEGACY_MOCK_TEAM_IDS.has(d.id)) {
+      batch.delete(d.ref);
+      hasWrites = true;
+    } else {
+      remainingTeamCount += 1;
+    }
+  });
+
+  if (remainingTeamCount === 0) {
+    const ownerMemberId = `owner-${user.uid}`.slice(0, 128);
+    batch.set(doc(db, 'users', user.uid, 'teamMembers', ownerMemberId), {
+      ownerId: user.uid,
+      name: displayName,
+      email,
+      role: defaultRole,
+      status: 'Ativo',
+      avatarBg: 'bg-neutral-800',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    hasWrites = true;
+  }
+
+  if (hasWrites) {
+    await batch.commit();
+  }
+
+  try {
+    localStorage.setItem(purgeFlagKey, '1');
+  } catch {
+    // ignore storage access issues
+  }
+}
 
 export async function ensureUserWorkspaceSeeded(user: User): Promise<void> {
   const userRef = doc(db, 'users', user.uid);
@@ -150,15 +252,16 @@ export async function ensureUserWorkspaceSeeded(user: User): Promise<void> {
     'Usuário';
   const email = clampStr(user.email ?? undefined, 200, `${user.uid}@menova.app`);
   const photoURL = user.photoURL ? clampStr(user.photoURL, 500) : undefined;
+  const isBootstrapAdmin = user.email === BOOTSTRAP_ADMIN_EMAIL;
+  const defaultRole: TeamRole = isBootstrapAdmin ? 'Administrador' : 'Account Manager';
 
   if (!profileExists) {
     const batch = writeBatch(db);
-    const isBootstrapAdmin = user.email === BOOTSTRAP_ADMIN_EMAIL;
 
     const profilePayload: Record<string, unknown> = {
       uid: user.uid,
       displayName,
-      role: isBootstrapAdmin ? 'Administrador' : 'Account Manager',
+      role: defaultRole,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
@@ -174,42 +277,25 @@ export async function ensureUserWorkspaceSeeded(user: User): Promise<void> {
       updatedAt: serverTimestamp(),
     });
 
-    INITIAL_CLIENTS.forEach((c) => {
-      const ref = doc(db, 'users', user.uid, 'clients', c.id);
-      batch.set(ref, {
-        ownerId: user.uid,
-        ...buildClientWritePayload(c),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    });
-
-    INITIAL_SERVICE_PLANS.forEach((p) => {
-      const ref = doc(db, 'users', user.uid, 'servicePlans', p.id);
-      batch.set(ref, {
-        ownerId: user.uid,
-        ...buildPlanWritePayload(p),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    });
-
-    INITIAL_TEAM_MEMBERS.forEach((m) => {
-      const ref = doc(db, 'users', user.uid, 'teamMembers', m.id);
-      batch.set(ref, {
-        ownerId: user.uid,
-        name: clampStr(m.name, 120),
-        email: clampStr(m.email, 200),
-        role: VALID_ROLES.includes(m.role) ? m.role : 'Account Manager',
-        status: m.status === 'Convidado' ? 'Convidado' : 'Ativo',
-        avatarBg: clampStr(m.avatarBg, 40, 'bg-indigo-600'),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+    const ownerMemberId = `owner-${user.uid}`.slice(0, 128);
+    batch.set(doc(db, 'users', user.uid, 'teamMembers', ownerMemberId), {
+      ownerId: user.uid,
+      name: displayName,
+      email,
+      role: defaultRole,
+      status: 'Ativo',
+      avatarBg: 'bg-neutral-800',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
     });
 
     try {
       await batch.commit();
+      try {
+        localStorage.setItem(`menova_purged_mocks_v1_${user.uid}`, '1');
+      } catch {
+        // ignore storage errors
+      }
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, `users/${user.uid}`);
     }
@@ -239,6 +325,12 @@ export async function ensureUserWorkspaceSeeded(user: User): Promise<void> {
       }
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, `users/${user.uid}/private/info`);
+    }
+
+    try {
+      await purgeLegacyMocksIfPresent(user, displayName, email, defaultRole);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `users/${user.uid}`);
     }
   }
 }
@@ -557,8 +649,8 @@ export async function createTeamMemberDoc(
   try {
     await setDoc(doc(db, 'users', uid, 'teamMembers', id), {
       ownerId: uid,
-      name: clampStr(member.name, 120, 'Membro') || 'Membro',
-      email: clampStr(member.email, 200, 'equipe@menova.com.br'),
+      name: clampStr(member.name, 120),
+      email: clampStr(member.email, 200),
       role: VALID_ROLES.includes(member.role) ? member.role : 'Account Manager',
       status: member.status === 'Convidado' ? 'Convidado' : 'Ativo',
       avatarBg: clampStr(member.avatarBg, 40, 'bg-indigo-600'),

@@ -617,6 +617,11 @@ export function App() {
                 setStatusFilter('Todos');
                 setServiceFilter('Todos');
               }}
+              hasActiveFilters={
+                searchQuery.trim().length > 0 ||
+                statusFilter !== 'Todos' ||
+                serviceFilter !== 'Todos'
+              }
             />
           </main>
         ) : (
