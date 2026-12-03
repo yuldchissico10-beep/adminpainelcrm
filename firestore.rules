@@ -1,0 +1,285 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerified() && request.auth.token.email == 'eryonworks@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidRole(role) {
+      return role in [
+        'Administrador',
+        'Gestor de Tráfego',
+        'Account Manager',
+        'Social Media',
+        'Designer',
+        'Financeiro'
+      ];
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.role is string && isValidRole(data.role)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientBusiness(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'category', 'contactName', 'email', 'phone',
+          'monthlyFee', 'servicePackage', 'activeDeliverables', 'totalLtv',
+          'pendingTasks', 'status', 'rating', 'city', 'startDate',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'category', 'contactName', 'email', 'phone',
+          'monthlyFee', 'servicePackage', 'activeDeliverables', 'totalLtv',
+          'pendingTasks', 'status', 'rating', 'city', 'startDate',
+          'notes', 'customFields', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.category in [
+          'Moda & Varejo', 'Alimentação', 'Eletrônicos', 'Saúde & Estética',
+          'Casa & Decoração', 'Serviços Locais', 'Pet Shop', 'Automotivo'
+        ]
+        && data.contactName is string && data.contactName.size() >= 1 && data.contactName.size() <= 120
+        && data.email is string && data.email.size() <= 200
+        && data.phone is string && data.phone.size() <= 40
+        && data.monthlyFee is number && data.monthlyFee >= 0 && data.monthlyFee <= 10000000
+        && data.servicePackage in [
+          'Tráfego Pago', 'E-commerce', 'Social Media',
+          'SEO & Google', 'Full Service', 'Branding'
+        ]
+        && data.activeDeliverables is int && data.activeDeliverables >= 0 && data.activeDeliverables <= 10000
+        && data.totalLtv is number && data.totalLtv >= 0 && data.totalLtv <= 100000000
+        && data.pendingTasks is int && data.pendingTasks >= 0 && data.pendingTasks <= 10000
+        && data.status in ['Ativo', 'Renovação', 'Pendente']
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.city is string && data.city.size() <= 100
+        && data.startDate is string && data.startDate.size() == 10 && data.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('customFields' in data) || (data.customFields is map && data.customFields.size() <= 20))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomColumn(data, userId) {
+      return data.keys().hasAll(['ownerId', 'label', 'defaultValue', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'label', 'defaultValue', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.defaultValue is string && data.defaultValue.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidServicePlan(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'monthlyPrice', 'linkedStores', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'monthlyPrice', 'linkedStores', 'description', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.monthlyPrice is number && data.monthlyPrice >= 0 && data.monthlyPrice <= 10000000
+        && data.linkedStores is int && data.linkedStores >= 0 && data.linkedStores <= 100000
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeamMember(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'email', 'role', 'status', 'avatarBg', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'email', 'role', 'status', 'avatarBg', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.role is string && isValidRole(data.role)
+        && data.status in ['Ativo', 'Convidado']
+        && data.avatarBg is string && data.avatarBg.size() >= 1 && data.avatarBg.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Admin Registry (read-only for client check) ---
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isBootstrapAdmin());
+    }
+
+    // --- User Profiles & Scoped Agency Workspace ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isBootstrapAdmin();
+      allow create: if isValidId(userId)
+        && (isOwner(userId) || isAdmin())
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || incoming().role != 'Administrador');
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // PII Isolation: private user info (email)
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isBootstrapAdmin() || (isOwner(userId) && existing().uid == request.auth.uid);
+        allow create: if isValidId(userId) && isValidId(docId)
+          && docId == 'info'
+          && (isOwner(userId) || isAdmin())
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId)
+          && docId == 'info'
+          && (isOwner(userId) || isAdmin())
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+
+      // Client businesses
+      match /clients/{clientId} {
+        allow get: if isValidId(userId) && isValidId(clientId) && (isOwner(userId) || isAdmin());
+        allow list: if isBootstrapAdmin() || (isOwner(userId) && existing().ownerId == request.auth.uid);
+        allow create: if isValidId(userId) && isValidId(clientId)
+          && (isOwner(userId) || isAdmin())
+          && isValidClientBusiness(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(clientId)
+          && (isOwner(userId) || isAdmin())
+          && isValidClientBusiness(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'contactName', 'email', 'phone',
+            'monthlyFee', 'servicePackage', 'activeDeliverables', 'totalLtv',
+            'pendingTasks', 'status', 'rating', 'city', 'startDate',
+            'notes', 'customFields', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(clientId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Custom table columns
+      match /customColumns/{columnId} {
+        allow get: if isValidId(userId) && isValidId(columnId) && (isOwner(userId) || isAdmin());
+        allow list: if isBootstrapAdmin() || (isOwner(userId) && existing().ownerId == request.auth.uid);
+        allow create: if isValidId(userId) && isValidId(columnId)
+          && (isOwner(userId) || isAdmin())
+          && isValidCustomColumn(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(columnId)
+          && (isOwner(userId) || isAdmin())
+          && isValidCustomColumn(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'defaultValue', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(columnId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Service plans catalog
+      match /servicePlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && (isOwner(userId) || isAdmin());
+        allow list: if isBootstrapAdmin() || (isOwner(userId) && existing().ownerId == request.auth.uid);
+        allow create: if isValidId(userId) && isValidId(planId)
+          && (isOwner(userId) || isAdmin())
+          && isValidServicePlan(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(planId)
+          && (isOwner(userId) || isAdmin())
+          && isValidServicePlan(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'monthlyPrice', 'linkedStores', 'description', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(planId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Team members directory
+      match /teamMembers/{memberId} {
+        allow get: if isValidId(userId) && isValidId(memberId) && (isOwner(userId) || isAdmin());
+        allow list: if isBootstrapAdmin() || (isOwner(userId) && existing().ownerId == request.auth.uid);
+        allow create: if isValidId(userId) && isValidId(memberId)
+          && (isOwner(userId) || isAdmin())
+          && isValidTeamMember(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(memberId)
+          && (isOwner(userId) || isAdmin())
+          && isValidTeamMember(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'email', 'role', 'status', 'avatarBg', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(memberId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}

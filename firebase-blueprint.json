@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil de usuário autenticado da agência Menova (sem dados PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Administrador",
+            "Gestor de Tráfego",
+            "Account Manager",
+            "Social Media",
+            "Designer",
+            "Financeiro"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Informações privadas (PII) isoladas do perfil do usuário.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "ClientBusiness": {
+      "title": "ClientBusiness",
+      "description": "Loja ou negócio cliente gerenciado pela agência de marketing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Moda & Varejo",
+            "Alimentação",
+            "Eletrônicos",
+            "Saúde & Estética",
+            "Casa & Decoração",
+            "Serviços Locais",
+            "Pet Shop",
+            "Automotivo"
+          ]
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "monthlyFee": {
+          "type": "number"
+        },
+        "servicePackage": {
+          "type": "string",
+          "enum": [
+            "Tráfego Pago",
+            "E-commerce",
+            "Social Media",
+            "SEO & Google",
+            "Full Service",
+            "Branding"
+          ]
+        },
+        "activeDeliverables": {
+          "type": "integer"
+        },
+        "totalLtv": {
+          "type": "number"
+        },
+        "pendingTasks": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Ativo", "Renovação", "Pendente"]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "customFields": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "contactName",
+        "email",
+        "phone",
+        "monthlyFee",
+        "servicePackage",
+        "activeDeliverables",
+        "totalLtv",
+        "pendingTasks",
+        "status",
+        "rating",
+        "city",
+        "startDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomColumn": {
+      "title": "CustomColumn",
+      "description": "Coluna personalizada criada pelo usuário para a tabela de clientes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "defaultValue": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "defaultValue", "createdAt", "updatedAt"]
+    },
+    "ServicePlan": {
+      "title": "ServicePlan",
+      "description": "Plano ou serviço oferecido pela agência de marketing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "monthlyPrice": {
+          "type": "number"
+        },
+        "linkedStores": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "monthlyPrice",
+        "linkedStores",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Membro da equipe e função cadastrada nas configurações.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Administrador",
+            "Gestor de Tráfego",
+            "Account Manager",
+            "Social Media",
+            "Designer",
+            "Financeiro"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Ativo", "Convidado"]
+        },
+        "avatarBg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "email",
+        "role",
+        "status",
+        "avatarBg",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil do usuário autenticado (sem PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Dados pessoais privados do usuário (e-mail), isolados por dono."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientBusiness" },
+      "description": "Carteira de lojas e clientes do usuário na agência."
+    },
+    "/users/{userId}/customColumns/{columnId}": {
+      "schema": { "$ref": "#/entities/CustomColumn" },
+      "description": "Colunas personalizadas da tabela de clientes."
+    },
+    "/users/{userId}/servicePlans/{planId}": {
+      "schema": { "$ref": "#/entities/ServicePlan" },
+      "description": "Catálogo de planos e serviços da agência."
+    },
+    "/users/{userId}/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Usuários e funções da equipe da agência."
+    }
+  }
+}
