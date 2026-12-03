@@ -76,7 +76,10 @@ export type TeamRole =
   | 'Account Manager'
   | 'Social Media'
   | 'Designer'
-  | 'Financeiro';
+  | 'Financeiro'
+  | 'Construtor de Páginas Web'
+  | 'Construtor de App'
+  | 'Construtor de Menus';
 
 export interface TeamMember {
   id: string;

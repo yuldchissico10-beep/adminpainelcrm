@@ -47,6 +47,9 @@ const TEAM_ROLES: TeamRole[] = [
   'Social Media',
   'Designer',
   'Financeiro',
+  'Construtor de Páginas Web',
+  'Construtor de App',
+  'Construtor de Menus',
 ];
 
 const getInitials = (name: string) => {

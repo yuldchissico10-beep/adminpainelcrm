@@ -82,6 +82,9 @@ const VALID_ROLES: TeamRole[] = [
   'Social Media',
   'Designer',
   'Financeiro',
+  'Construtor de Páginas Web',
+  'Construtor de App',
+  'Construtor de Menus',
 ];
 
 const BOOTSTRAP_ADMIN_EMAIL = 'eryonworks@gmail.com';
