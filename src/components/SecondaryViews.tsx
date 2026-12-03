@@ -113,9 +113,9 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
     };
 
     return (
-      <div className="p-6 max-w-4xl space-y-5">
+      <div className="p-4 sm:p-6 max-w-4xl space-y-4 sm:space-y-5">
         {/* Aparência e Tema */}
-        <div className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-6">
+        <div className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-4 sm:p-6">
           <div className="pb-4 border-b border-neutral-200/70 dark:border-neutral-800">
             <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-neutral-100">
               Aparência e Tema
@@ -224,7 +224,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
 
         {/* Usuários e Funções (Visível para todos os usuários) */}
         <div className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] overflow-hidden">
-          <div className="px-6 py-4 border-b border-neutral-200/70 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 border-b border-neutral-200/70 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-neutral-100">
                 Usuários e Funções
@@ -237,7 +237,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
             <button
               type="button"
               onClick={() => setAddingUser((v) => !v)}
-              className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
+              className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Adicionar Usuário</span>
@@ -247,7 +247,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
           {addingUser && (
             <form
               onSubmit={handleCreateUser}
-              className="px-6 py-4 bg-[#FAFAFA] dark:bg-[#111113] border-b border-neutral-200/70 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end"
+              className="px-4 sm:px-6 py-4 bg-[#FAFAFA] dark:bg-[#111113] border-b border-neutral-200/70 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end"
             >
               <div>
                 <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
@@ -444,16 +444,16 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
       .sort((a, b) => b.mrr - a.mrr);
 
     return (
-      <div className="py-5 space-y-4">
+      <div className="py-4 sm:py-5 space-y-4">
         {/* Top Context & Quick Action */}
-        <div className="mx-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mx-4 sm:mx-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
             Resumo executivo da carteira · {activeContracts} contratos ativos · {teamMembers.length} especialistas na equipe · {servicePlans.length} planos ativos
           </p>
           <button
             type="button"
             onClick={onNewClient}
-            className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
+            className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
             <span>Adicionar Cliente</span>
@@ -464,8 +464,8 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
         <KpiStrip clients={clients} />
 
         {/* Secondary Financial & Operational Strip */}
-        <div className="mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800">
-          <div className="px-5 py-3.5">
+        <div className="mx-4 sm:mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800">
+          <div className="px-4 py-3.5 sm:px-5">
             <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
               LTV Acumulado Total
             </div>
@@ -515,10 +515,10 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
         </div>
 
         {/* Analytical Row: Top Contracts + Revenue by Service */}
-        <div className="mx-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="mx-4 sm:mx-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           <div className="lg:col-span-7 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] overflow-hidden flex flex-col">
-            <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                   Ranking de Contas
                 </h2>
@@ -620,8 +620,8 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
                 </div>
               ) : (
                 serviceBreakdown.map((item) => (
-                  <div key={item.service} className="px-5 py-3 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
+                  <div key={item.service} className="px-4 sm:px-5 py-3 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
                       <span className="font-medium text-neutral-900 dark:text-neutral-100">
                         {item.service}
                       </span>
@@ -647,7 +647,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
 
   if (activeNav === 'contacts') {
     return (
-      <div className="p-6 space-y-4">
+      <div className="p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
             {clients.length} contato(s) cadastrado(s)
@@ -655,7 +655,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
           <button
             type="button"
             onClick={onNewClient}
-            className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
+            className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
             <span>Adicionar Cliente</span>
@@ -753,11 +753,11 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
       .sort((a, b) => b.mrr - a.mrr);
 
     return (
-      <div className="py-5 space-y-4">
+      <div className="py-4 sm:py-5 space-y-4">
         <KpiStrip clients={clients} />
 
-        <div className="mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between">
+        <div className="mx-4 sm:mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] overflow-hidden">
+          <div className="px-4 sm:px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
               Receita por Frente de Serviço
             </h2>
@@ -773,7 +773,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               <button
                 type="button"
                 onClick={onNewClient}
-                className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+                className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
               >
                 + Adicionar Cliente
               </button>
@@ -783,10 +783,10 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               {byService.map((row) => (
                 <div
                   key={row.service}
-                  className="px-5 py-3.5 flex items-center justify-between gap-4"
+                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between text-xs mb-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
                       <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                         {row.service}
                       </span>
@@ -801,7 +801,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
                       />
                     </div>
                   </div>
-                  <div className="text-right shrink-0 w-32">
+                  <div className="flex sm:block items-center justify-between sm:text-right shrink-0 sm:w-32">
                     <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                       {formatBRL(row.mrr)}/mês
                     </div>
@@ -857,9 +857,9 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
   };
 
   return (
-    <div className="p-6 space-y-4">
+    <div className="p-4 sm:p-6 space-y-4">
       <div className="rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
               Planos e Serviços da Agência
@@ -875,7 +875,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
               setEditingPlanId(null);
               setAddingPlan((v) => !v);
             }}
-            className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
+            className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
             <span>Adicionar Serviço</span>
@@ -885,7 +885,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
         {addingPlan && (
           <form
             onSubmit={handleCreatePlan}
-            className="px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] border-b border-neutral-200/70 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+            className="px-4 sm:px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] border-b border-neutral-200/70 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
           >
             <div className="sm:col-span-4">
               <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
@@ -972,7 +972,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
                 <button
                   type="button"
                   onClick={() => setAddingPlan(true)}
-                  className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+                  className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
                 >
                   + Adicionar Serviço
                 </button>
@@ -984,7 +984,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
                 <form
                   key={item.id}
                   onSubmit={handleSaveEditPlan}
-                  className="px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+                  className="px-4 sm:px-5 py-4 bg-[#FAFAFA] dark:bg-[#111113] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
                 >
                   <div className="sm:col-span-3">
                     <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">
@@ -1061,7 +1061,7 @@ export const SecondaryViews: React.FC<SecondaryViewsProps> = ({
                 <div
                   key={item.id}
                   onClick={() => startEditingPlan(item)}
-                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-neutral-50/70 dark:hover:bg-neutral-800/30 cursor-pointer transition-colors"
+                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 hover:bg-neutral-50/70 dark:hover:bg-neutral-800/30 cursor-pointer transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">

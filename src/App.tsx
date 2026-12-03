@@ -116,6 +116,7 @@ export function App() {
     return 'dashboard';
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Filters, search, sorting, pagination
   const [searchQuery, setSearchQuery] = useState('');
@@ -226,12 +227,15 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Global Cmd/Ctrl+K shortcut
+  // Global Cmd/Ctrl+K and Escape shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCommandOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setCommandOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -512,13 +516,15 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0B0D] text-[#111827] dark:text-neutral-100 flex">
-      {/* Left Sidebar */}
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FAFAFA] dark:bg-[#0B0B0D] text-[#111827] dark:text-neutral-100 flex">
+      {/* Left Sidebar / Mobile Drawer */}
       <Sidebar
         activeNav={activeNav}
         onSelectNav={(nav) => setActiveNav(nav)}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
         plansCount={servicePlans.length}
         searchQuery={searchQuery}
         onSearchChange={(q) => {
@@ -539,7 +545,11 @@ export function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col bg-white dark:bg-[#0B0B0D]">
-        <Header title={NAV_TITLES[activeNav]} />
+        <Header
+          title={NAV_TITLES[activeNav]}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenCommandSearch={() => setCommandOpen(true)}
+        />
 
         {activeNav === 'clients' ? (
           <main className="flex-1 flex flex-col bg-white dark:bg-[#0B0B0D]">
@@ -674,7 +684,7 @@ export function App() {
       {/* Quick Search (Cmd+K) Modal */}
       {commandOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/40 backdrop-blur-[1px] p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-24 bg-black/40 backdrop-blur-[1px] p-3 sm:p-4"
           onClick={() => setCommandOpen(false)}
         >
           <div
@@ -737,9 +747,9 @@ export function App() {
 
       {/* Subtle Toast */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#161618] dark:bg-white text-white dark:text-neutral-900 px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-2 text-xs font-medium">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
-          <span>{toast}</span>
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 bg-[#161618] dark:bg-white text-white dark:text-neutral-900 px-3.5 py-2.5 sm:py-2 rounded-xl shadow-lg flex items-center gap-2 text-xs font-medium">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600 shrink-0" />
+          <span className="truncate">{toast}</span>
         </div>
       )}
     </div>

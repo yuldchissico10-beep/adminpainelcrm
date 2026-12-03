@@ -35,7 +35,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ theme, onToggleTheme }
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0B0D] text-neutral-900 dark:text-neutral-100 flex flex-col justify-between p-6">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0B0D] text-neutral-900 dark:text-neutral-100 flex flex-col justify-between p-4 sm:p-6">
       <div className="flex items-center justify-between max-w-5xl w-full mx-auto">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center shrink-0 overflow-hidden border border-neutral-800/40">
@@ -60,16 +60,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ theme, onToggleTheme }
           type="button"
           onClick={onToggleTheme}
           title={theme === 'dark' ? 'Mudar para fundo claro' : 'Mudar para fundo escuro'}
-          className="w-8 h-8 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141417] flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
+          className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141417] flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
       </div>
 
-      <div className="flex items-center justify-center py-10">
-        <div className="w-full max-w-md rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-7 space-y-6">
+      <div className="flex items-center justify-center py-8 sm:py-10">
+        <div className="w-full max-w-md rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] p-5 sm:p-7 space-y-5 sm:space-y-6">
           <div className="space-y-2">
-            <h1 className="text-[22px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+            <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
               Acesse o painel da sua agência
             </h1>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">

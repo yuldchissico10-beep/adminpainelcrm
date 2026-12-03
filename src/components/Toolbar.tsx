@@ -82,9 +82,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   ];
 
   return (
-    <div className="px-6 py-3.5 bg-white dark:bg-[#0B0B0D] flex flex-wrap items-center justify-between gap-3">
+    <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-white dark:bg-[#0B0B0D] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       {/* Left Controls */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
         {/* View Mode Dropdown */}
         <div className="relative">
           <button
@@ -93,22 +93,23 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               setViewOpen((v) => !v);
               setFilterOpen(false);
               setSortOpen(false);
+              setCustomizeOpen(false);
             }}
-            className="h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
+            className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
           >
             {viewMode === 'table' ? (
               <Table2 className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
             ) : (
               <LayoutGrid className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
             )}
-            <span>{viewMode === 'table' ? 'Visão em Tabela' : 'Visão em Cartões'}</span>
+            <span>{viewMode === 'table' ? 'Tabela' : 'Cartões'}</span>
             <ChevronDown className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500" />
           </button>
 
           {viewOpen && (
             <>
               <div className="fixed inset-0 z-20" onClick={() => setViewOpen(false)} />
-              <div className="absolute left-0 mt-1.5 w-44 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-1">
+              <div className="absolute left-0 mt-1.5 w-44 max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -158,8 +159,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               setFilterOpen((v) => !v);
               setViewOpen(false);
               setSortOpen(false);
+              setCustomizeOpen(false);
             }}
-            className={`h-8 px-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+            className={`h-9 sm:h-8 px-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
               activeFiltersCount > 0
                 ? 'border-[#F2542D]/40 bg-[#FFF5F2] dark:bg-[#F2542D]/15 text-[#F2542D]'
                 : 'border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
@@ -177,7 +179,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           {filterOpen && (
             <>
               <div className="fixed inset-0 z-20" onClick={() => setFilterOpen(false)} />
-              <div className="absolute left-0 mt-1.5 w-64 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-3 space-y-3">
+              <div className="absolute left-0 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-3 space-y-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1.5">
                     Status da Conta
@@ -246,8 +248,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               setSortOpen((v) => !v);
               setViewOpen(false);
               setFilterOpen(false);
+              setCustomizeOpen(false);
             }}
-            className="h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
+            className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
             <span>Ordenar</span>
@@ -256,7 +259,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           {sortOpen && (
             <>
               <div className="fixed inset-0 z-20" onClick={() => setSortOpen(false)} />
-              <div className="absolute left-0 mt-1.5 w-52 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-1">
+              <div className="absolute right-0 sm:right-auto sm:left-0 mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-1">
                 {sortOptions.map((opt) => {
                   const active = sortField === opt.field;
                   return (
@@ -288,14 +291,15 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </div>
 
         {/* Show Statistics Toggle */}
-        <div className="flex items-center gap-2 pl-2">
+        <div className="flex items-center gap-2 sm:pl-2">
           <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
-            Mostrar Estatísticas
+            Estatísticas
           </span>
           <button
             type="button"
             role="switch"
             aria-checked={showStats}
+            aria-label="Mostrar estatísticas"
             onClick={onToggleStats}
             className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
               showStats ? 'bg-[#F2542D]' : 'bg-neutral-200 dark:bg-neutral-700'
@@ -311,59 +315,66 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-2 shrink-0">
-        {/* Customize Columns */}
-        <div className="relative">
+      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
+        <div className="flex items-center gap-2">
+          {/* Customize Columns */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setCustomizeOpen(!customizeOpen);
+                setViewOpen(false);
+                setFilterOpen(false);
+                setSortOpen(false);
+              }}
+              className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
+              <span>Personalizar</span>
+            </button>
+
+            {customizeOpen && (
+              <>
+                <div className="fixed inset-0 z-20" onClick={() => setCustomizeOpen(false)} />
+                <div className="absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-2.5">
+                  <div className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 px-1.5 pb-1.5">
+                    Colunas visíveis
+                  </div>
+                  <div className="space-y-1">
+                    {columnLabels.map((col) => (
+                      <label
+                        key={col.key}
+                        className="flex items-center justify-between px-1.5 py-1 rounded-md hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer text-xs text-neutral-700 dark:text-neutral-200"
+                      >
+                        <span>{col.label}</span>
+                        <input
+                          type="checkbox"
+                          checked={visibleColumns[col.key]}
+                          onChange={() => onToggleColumn(col.key)}
+                          className="accent-[#F2542D] rounded cursor-pointer"
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
           <button
             type="button"
-            onClick={() => setCustomizeOpen(!customizeOpen)}
-            className="h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
+            onClick={onExportCsv}
+            className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
-            <span>Personalizar</span>
+            <Download className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
+            <span>Exportar</span>
           </button>
-
-          {customizeOpen && (
-            <>
-              <div className="fixed inset-0 z-20" onClick={() => setCustomizeOpen(false)} />
-              <div className="absolute right-0 mt-1.5 w-52 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-lg z-30 p-2.5">
-                <div className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 px-1.5 pb-1.5">
-                  Colunas visíveis
-                </div>
-                <div className="space-y-1">
-                  {columnLabels.map((col) => (
-                    <label
-                      key={col.key}
-                      className="flex items-center justify-between px-1.5 py-1 rounded-md hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer text-xs text-neutral-700 dark:text-neutral-200"
-                    >
-                      <span>{col.label}</span>
-                      <input
-                        type="checkbox"
-                        checked={visibleColumns[col.key]}
-                        onChange={() => onToggleColumn(col.key)}
-                        className="accent-[#F2542D] rounded cursor-pointer"
-                      />
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
         </div>
 
         <button
           type="button"
-          onClick={onExportCsv}
-          className="h-8 px-3 rounded-lg border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Download className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" strokeWidth={1.8} />
-          <span>Exportar</span>
-        </button>
-
-        <button
-          type="button"
           onClick={onNewClient}
-          className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
+          className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 flex-1 sm:flex-initial"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
           <span>Novo Cliente</span>

@@ -67,9 +67,9 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ clients }) => {
   ];
 
   return (
-    <div className="mx-6 mb-4 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800">
+    <div className="mx-4 sm:mx-6 mb-4 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800">
       {metrics.map((m) => (
-        <div key={m.label} className="px-5 py-4 flex flex-col justify-between">
+        <div key={m.label} className="px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between">
           <div className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400">
             <span>{m.label}</span>
             <span title={m.tooltip} className="text-neutral-400 dark:text-neutral-500 cursor-help">
@@ -77,7 +77,7 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ clients }) => {
             </span>
           </div>
 
-          <div className="text-[24px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 tabular-nums my-1.5">
+          <div className="text-[21px] sm:text-[24px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 tabular-nums my-1 sm:my-1.5">
             {m.value}
           </div>
 

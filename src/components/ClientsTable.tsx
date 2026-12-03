@@ -146,7 +146,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
   // Empty State
   if (clients.length === 0) {
     return (
-      <div className="mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] py-16 px-6 text-center">
+      <div className="mx-4 sm:mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] py-14 sm:py-16 px-4 sm:px-6 text-center">
         <div className="w-11 h-11 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 flex items-center justify-center mx-auto mb-3">
           <Store className="w-5 h-5" strokeWidth={1.75} />
         </div>
@@ -160,12 +160,12 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
             ? 'Ajuste os filtros de busca ou cadastre um novo cliente na carteira da agência.'
             : 'Cadastre a primeira loja ou negócio da sua agência para acompanhar mensalidades, entregas e LTV.'}
         </p>
-        <div className="mt-4 flex items-center justify-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onResetFilters}
-              className="h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+              className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800"
             >
               Limpar filtros
             </button>
@@ -173,7 +173,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
           <button
             type="button"
             onClick={onNewClient}
-            className="h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200"
+            className="h-9 sm:h-8 px-3.5 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200"
           >
             + Novo Cliente
           </button>
@@ -186,7 +186,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
     <div className="flex flex-col flex-1 justify-between">
       {/* Main View Container */}
       {viewMode === 'cards' ? (
-        <div className="mx-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 relative">
+        <div className="mx-4 sm:mx-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 relative">
           {pageClients.map((client) => {
             const isSelected = selectedIds.includes(client.id);
             return (
@@ -250,7 +250,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
           })}
         </div>
       ) : (
-        <div className="mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] relative overflow-hidden">
+        <div className="mx-4 sm:mx-6 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141417] relative overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -427,31 +427,33 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
           {/* Table Bottom Footer (+ Add Column) */}
           <div className="px-4 py-2.5 border-t border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-[#141417] flex items-center justify-between">
             {addingCol ? (
-              <form onSubmit={handleAddColumnSubmit} className="flex items-center gap-2">
+              <form onSubmit={handleAddColumnSubmit} className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <input
                   type="text"
                   autoFocus
                   value={newColName}
                   onChange={(e) => setNewColName(e.target.value)}
                   placeholder="Nome da coluna (ex: Plataforma)"
-                  className="h-7 px-2.5 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#111113] text-xs text-neutral-800 dark:text-neutral-100 focus:outline-none focus:border-neutral-500"
+                  className="h-8 sm:h-7 flex-1 min-w-[160px] sm:flex-initial px-2.5 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#111113] text-xs text-neutral-800 dark:text-neutral-100 focus:outline-none focus:border-neutral-500"
                 />
-                <button
-                  type="submit"
-                  className="h-7 px-2.5 rounded-md bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[11px] font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200"
-                >
-                  Adicionar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAddingCol(false);
-                    setNewColName('');
-                  }}
-                  className="h-7 px-2 text-xs text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
-                >
-                  Cancelar
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="submit"
+                    className="h-8 sm:h-7 px-2.5 rounded-md bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[11px] font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200"
+                  >
+                    Adicionar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddingCol(false);
+                      setNewColName('');
+                    }}
+                    className="h-8 sm:h-7 px-2 text-xs text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
+                  >
+                    Cancelar
+                  </button>
+                </div>
               </form>
             ) : (
               <button
@@ -464,115 +466,115 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
               </button>
             )}
           </div>
+        </div>
+      )}
 
-          {/* Floating Bulk Action Bar */}
-          {selectedIds.length > 0 && (
-            <div className="sticky bottom-4 left-0 right-0 flex justify-center pointer-events-none pb-2 z-20">
-              <div className="pointer-events-auto bg-white dark:bg-[#1B1B1F] border border-neutral-200/90 dark:border-neutral-700 rounded-xl shadow-[0_8px_28px_rgba(0,0,0,0.09)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] px-3 py-1.5 flex items-center gap-1.5">
-                <span className="text-xs font-medium text-neutral-600 dark:text-neutral-300 px-2 tabular-nums whitespace-nowrap">
-                  {selectedIds.length} Selecionado{selectedIds.length > 1 ? 's' : ''}
-                </span>
+      {/* Floating Bulk Action Bar */}
+      {selectedIds.length > 0 && (
+        <div className="sticky bottom-3 left-0 right-0 flex justify-center pointer-events-none px-4 sm:px-6 pt-3 z-20">
+          <div className="pointer-events-auto max-w-full bg-white dark:bg-[#1B1B1F] border border-neutral-200/90 dark:border-neutral-700 rounded-xl shadow-[0_8px_28px_rgba(0,0,0,0.09)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] px-2.5 sm:px-3 py-2 sm:py-1.5 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="text-xs font-medium text-neutral-600 dark:text-neutral-300 px-1.5 sm:px-2 tabular-nums whitespace-nowrap">
+              {selectedIds.length} Selecionado{selectedIds.length > 1 ? 's' : ''}
+            </span>
 
-                <div className="h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-0.5" />
+            <div className="hidden sm:block h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-0.5" />
 
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setStatusMenuOpen((v) => !v)}
-                    className="h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 whitespace-nowrap"
-                  >
-                    <Tag className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
-                    <span>Alterar Status</span>
-                  </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setStatusMenuOpen((v) => !v)}
+                className="h-8 sm:h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 whitespace-nowrap"
+              >
+                <Tag className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
+                <span>Alterar Status</span>
+              </button>
 
-                  {statusMenuOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-20"
-                        onClick={() => setStatusMenuOpen(false)}
-                      />
-                      <div className="absolute bottom-9 left-0 w-36 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1B1B1F] shadow-lg z-30 p-1">
-                        {(['Ativo', 'Renovação', 'Pendente'] as ClientStatus[]).map((st) => (
-                          <button
-                            key={st}
-                            type="button"
-                            onClick={() => {
-                              onBulkStatusChange(st);
-                              setStatusMenuOpen(false);
-                            }}
-                            className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 flex items-center justify-between"
-                          >
-                            <span>{st}</span>
-                            <span
-                              className={`w-2 h-2 rounded-full ${
-                                st === 'Ativo'
-                                  ? 'bg-indigo-500'
-                                  : st === 'Renovação'
-                                  ? 'bg-amber-500'
-                                  : 'bg-rose-500'
-                              }`}
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const first = clients.find((c) => c.id === selectedIds[0]);
-                    if (first) onEditClient(first);
-                  }}
-                  className="h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 whitespace-nowrap"
-                >
-                  <SquarePen className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
-                  <span>Editar Info</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onBulkDelete}
-                  className="h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-500/30 transition-colors whitespace-nowrap"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>Excluir</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onExportSelected}
-                  title="Exportar selecionados (CSV)"
-                  className="w-7 h-7 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:text-neutral-800 dark:hover:text-neutral-200"
-                >
-                  <MoreHorizontal className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onClearSelection}
-                  title="Limpar seleção"
-                  className="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
+              {statusMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-20"
+                    onClick={() => setStatusMenuOpen(false)}
+                  />
+                  <div className="absolute bottom-9 left-0 w-36 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1B1B1F] shadow-lg z-30 p-1">
+                    {(['Ativo', 'Renovação', 'Pendente'] as ClientStatus[]).map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => {
+                          onBulkStatusChange(st);
+                          setStatusMenuOpen(false);
+                        }}
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 flex items-center justify-between"
+                      >
+                        <span>{st}</span>
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            st === 'Ativo'
+                              ? 'bg-indigo-500'
+                              : st === 'Renovação'
+                              ? 'bg-amber-500'
+                              : 'bg-rose-500'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
-          )}
+
+            <button
+              type="button"
+              onClick={() => {
+                const first = clients.find((c) => c.id === selectedIds[0]);
+                if (first) onEditClient(first);
+              }}
+              className="h-8 sm:h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 whitespace-nowrap"
+            >
+              <SquarePen className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
+              <span>Editar</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onBulkDelete}
+              className="h-8 sm:h-7 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] text-xs font-medium text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-500/30 transition-colors whitespace-nowrap"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Excluir</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onExportSelected}
+              title="Exportar selecionados (CSV)"
+              className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#141417] flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:text-neutral-800 dark:hover:text-neutral-200"
+            >
+              <MoreHorizontal className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onClearSelection}
+              title="Limpar seleção"
+              className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       )}
 
       {/* Pagination Bar */}
-      <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <div className="px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs text-neutral-500 dark:text-neutral-400">
         {/* Per page */}
         <div className="flex items-center gap-2">
-          <span>Mostrando por página</span>
+          <span>Por página</span>
           <select
             value={pageSize}
             onChange={(e) => onChangePageSize(Number(e.target.value))}
             aria-label="Itens por página"
-            className="h-7 px-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141417] text-neutral-800 dark:text-neutral-200 font-medium focus:outline-none focus:border-neutral-400 cursor-pointer"
+            className="h-8 sm:h-7 px-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141417] text-neutral-800 dark:text-neutral-200 font-medium focus:outline-none focus:border-neutral-400 cursor-pointer"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -581,7 +583,7 @@ export const ClientsTable: React.FC<ClientsTableProps> = ({
         </div>
 
         {/* Page numbers */}
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-center gap-1">
           <button
             type="button"
             disabled={safePage <= 1}

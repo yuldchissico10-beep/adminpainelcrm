@@ -126,16 +126,16 @@ export const ClientModal: React.FC<ClientModalProps> = ({
   };
 
   const inputClass =
-    'w-full h-9 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#111113] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500';
+    'w-full h-10 sm:h-9 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#111113] text-xs text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500';
   const selectClass =
-    'w-full h-9 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-900 dark:text-neutral-100 bg-white dark:bg-[#111113] focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500';
+    'w-full h-10 sm:h-9 px-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-900 dark:text-neutral-100 bg-white dark:bg-[#111113] focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-500';
   const labelClass = 'block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[1px] p-4">
-      <div className="w-full max-w-xl rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between">
-          <div>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[1px] p-0 sm:p-4">
+      <div className="w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#17171A] shadow-xl overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             <h2 className="text-[15px] font-semibold text-neutral-900 dark:text-neutral-100">
               {client ? 'Editar Loja / Negócio' : 'Cadastrar Nova Loja ou Negócio'}
             </h2>
@@ -146,13 +146,14 @@ export const ClientModal: React.FC<ClientModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            aria-label="Fechar modal"
+            className="w-9 h-9 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 flex-1 overflow-y-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="sm:col-span-2">
               <label className={labelClass}>Nome da Loja ou Negócio *</label>
@@ -332,7 +333,7 @@ export const ClientModal: React.FC<ClientModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
+          <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap-reverse sm:flex-nowrap items-center justify-between gap-2.5">
             {client && onDelete ? (
               <button
                 type="button"
@@ -340,26 +341,26 @@ export const ClientModal: React.FC<ClientModalProps> = ({
                   onDelete(client.id);
                   onClose();
                 }}
-                className="h-8 px-3 rounded-lg border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-medium flex items-center gap-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors"
+                className="h-9 sm:h-8 px-3 rounded-lg border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors w-full sm:w-auto"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Remover Cliente</span>
               </button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
               <button
                 type="button"
                 onClick={onClose}
-                className="h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+                className="h-9 sm:h-8 px-3 rounded-lg border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 flex-1 sm:flex-initial"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="h-8 px-4 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+                className="h-9 sm:h-8 px-4 rounded-lg bg-[#161618] dark:bg-white text-white dark:text-neutral-900 text-xs font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors flex-1 sm:flex-initial"
               >
                 {client ? 'Salvar Alterações' : 'Cadastrar Cliente'}
               </button>
